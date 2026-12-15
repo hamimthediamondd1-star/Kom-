@@ -11,10 +11,11 @@
 </head>
 <body>
 
-    <div class="app-container">
-        <!-- Top Header -->
-        <header class="top-header">
-            <a href="#" class="brand-logo">
+    <div class="app-container" id="main-app-shell">
+        
+        <!-- Top Header (সব মেইন পেজে দেখাবে) -->
+        <header class="top-header" id="app-header">
+            <a href="#" class="brand-logo" onclick="switchView('home')">
                 <div class="logo-badge">
                     <i class="fa-solid fa-fire-flame-curved"></i>
                 </div>
@@ -26,134 +27,57 @@
             </a>
 
             <div class="header-actions">
-                <div class="wallet-pill" onclick="openOrderModal('Add Money / Wallet')">
+                <div class="wallet-pill" onclick="switchView('wallet')">
                     <i class="fa-solid fa-wallet"></i>
-                    <span id="wallet-balance">0 ৳</span>
+                    <span id="header-balance">0 ৳</span>
                     <button type="button" class="add-money-mini">+</button>
                 </div>
-                <div class="profile-avatar" title="Profile">S</div>
+                <div class="profile-avatar" onclick="switchView('profile')" title="Profile">S</div>
             </div>
         </header>
 
-        <!-- Scrolling Notice Bar -->
-        <div class="notice-bar" id="notice-bar">
-            <span class="notice-badge"><i class="fa-regular fa-bell"></i> নোটিশ</span>
-            <div class="marquee-wrap">
-                <!-- [EDIT HERE]: আপনার নোটিশ টেক্সট দিন -->
-                <marquee behavior="scroll" direction="left" scrollamount="5">
-                    KOM Top Up ২৪ ঘন্টাই চালু থাকে....!!! যেকোনো সমস্যায় সরাসরি WhatsApp বা Telegram-এ মেসেজ দিন।
-                </marquee>
-            </div>
-            <button type="button" class="close-notice" onclick="document.getElementById('notice-bar').style.display='none'">&times;</button>
-        </div>
-
-        <!-- Promo Banner -->
-        <section class="banner-section">
-            <!-- [EDIT HERE]: আপনি চাইলে নিচের SVG-এর বদলে নিজের ছবির <img src="banner.jpg"> বসাতে পারেন -->
-            <div class="promo-banner" onclick="openOrderModal('কিভাবে ডায়মন্ড টপআপ করবেন')">
-                <div class="banner-content">
-                    <div class="banner-diamonds">💎 💎</div>
-                    <h2>কিভাবে <span>ডায়মন্ড</span><br>টপআপ করবেন?</h2>
-                    <span class="banner-cta"><i class="fa-solid fa-location-dot"></i> এখানে ক্লিক করুন</span>
+        <!-- ==================== VIEW 1: HOME ==================== -->
+        <main id="view-home" class="page-view active">
+            <!-- Notice Bar -->
+            <div class="notice-bar" id="notice-bar">
+                <span class="notice-badge"><i class="fa-regular fa-bell"></i> নোটিশ</span>
+                <div class="marquee-wrap">
+                    <!-- [EDIT HERE]: আপনার নোটিশ টেক্সট দিন -->
+                    <marquee behavior="scroll" direction="left" scrollamount="5">
+                        KOM Top Up ২৪ ঘন্টাই চালু থাকে....!!! যেকোনো সমস্যায় সরাসরি WhatsApp বা Telegram-এ মেসেজ দিন।
+                    </marquee>
                 </div>
+                <button type="button" class="close-notice" onclick="document.getElementById('notice-bar').style.display='none'">&times;</button>
             </div>
-        </section>
 
-        <!-- 3 Support Buttons (WhatsApp, Telegram, Messenger) -->
-        <section class="support-grid">
-            <!-- [EDIT HERE]: আপনার WhatsApp, Telegram ও Messenger লিংক বসান -->
-            <a href="https://wa.me/8801700000000" target="_blank" class="support-btn whatsapp">
-                <i class="fa-brands fa-whatsapp"></i>
-                <div>
-                    <small>চ্যাট</small>
-                    <strong>হোয়াটসঅ্যাপ</strong>
+            <!-- Promo Banner -->
+            <section class="banner-section">
+                <div class="promo-banner" onclick="switchView('wallet')">
+                    <div class="banner-content">
+                        <div class="banner-diamonds">💎 💎</div>
+                        <h2>কিভাবে <span>ডায়মন্ড</span><br>টপআপ করবেন?</h2>
+                        <span class="banner-cta"><i class="fa-solid fa-location-dot"></i> এখানে ক্লিক করুন</span>
+                    </div>
                 </div>
-            </a>
-            <a href="https://t.me/yourusername" target="_blank" class="support-btn telegram">
-                <i class="fa-brands fa-telegram"></i>
-                <div>
-                    <small>সাপোর্ট</small>
-                    <strong>টেলিগ্রাম</strong>
-                </div>
-            </a>
-            <a href="https://m.me/yourusername" target="_blank" class="support-btn messenger">
-                <i class="fa-brands fa-facebook-messenger"></i>
-                <div>
-                    <small>চ্যাট</small>
-                    <strong>মেসেঞ্জার</strong>
-                </div>
-            </a>
-        </section>
+            </section>
 
-        <!-- Section Title -->
-        <h2 class="section-heading">FF UID TopUp</h2>
+            <!-- 3 Support Buttons -->
+            <section class="support-grid">
+                <!-- [EDIT HERE]: আপনার WhatsApp, Telegram ও Messenger লিংক বসান -->
+                <a href="https://wa.me/8801700000000" target="_blank" class="support-btn whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <div><small>চ্যাট</small><strong>হোয়াটসঅ্যাপ</strong></div>
+                </a>
+                <a href="https://t.me/yourusername" target="_blank" class="support-btn telegram">
+                    <i class="fa-brands fa-telegram"></i>
+                    <div><small>সাপোর্ট</small><strong>টেলিগ্রাম</strong></div>
+                </a>
+                <a href="https://m.me/yourusername" target="_blank" class="support-btn messenger">
+                    <i class="fa-brands fa-facebook-messenger"></i>
+                    <div><small>চ্যাট</small><strong>মেসেঞ্জার</strong></div>
+                </a>
+            </section>
 
-        <!-- 3-Column Game Cards Grid (script.js থেকে লোড হবে) -->
-        <section class="cards-grid" id="category-grid"></section>
+            <h2 class="section-heading">FF UID TopUp</h2>
 
-        <!-- Floating Headphone Support Icon -->
-        <a href="https://wa.me/8801700000000" target="_blank" class="floating-support" title="Live Support">
-            <i class="fa-solid fa-headphones"></i>
-        </a>
-
-        <!-- Bottom App Navigation Bar -->
-        <nav class="bottom-nav">
-            <a href="#" class="nav-item active">
-                <i class="fa-solid fa-house"></i>
-                <span>হোম</span>
-            </a>
-            <a href="#orders" class="nav-item" onclick="alert('আপনার সাম্প্রতিক অর্ডারগুলো প্রসেসিংয়ে আছে।')">
-                <i class="fa-solid fa-bag-shopping"></i>
-                <span>আমার অর্ডার</span>
-            </a>
-            <div class="nav-center-wrap">
-                <button type="button" class="nav-center-btn" onclick="openOrderModal('Add Money')">
-                    <i class="fa-solid fa-plus"></i>
-                </button>
-                <span>অ্যাড মানি</span>
-            </div>
-            <a href="#wallet" class="nav-item" onclick="openOrderModal('Wallet Top-Up')">
-                <i class="fa-solid fa-wallet"></i>
-                <span>ওয়ালেট</span>
-            </a>
-            <a href="#profile" class="nav-item" onclick="alert('Profile: Salman')">
-                <div class="nav-avatar">S</div>
-                <span>প্রোফাইল</span>
-            </a>
-        </nav>
-    </div>
-
-    <!-- Top-Up Order Modal (কার্ডে ক্লিক করলে ওপেন হবে) -->
-    <div id="topup-modal" class="modal hidden">
-        <div class="modal-box">
-            <div class="modal-header">
-                <h3 id="modal-category-title">UID Top Up</h3>
-                <button type="button" class="close-modal" onclick="closeOrderModal()">&times;</button>
-            </div>
-            <div class="modal-body">
-                <label class="input-label">১. Player UID দিন</label>
-                <input type="number" id="player-uid" class="form-input" placeholder="আপনার Free Fire UID লিখুন">
-
-                <label class="input-label">২. প্যাকেজ সিলেক্ট করুন</label>
-                <div class="pkg-select-grid" id="modal-packages"></div>
-
-                <label class="input-label">৩. পেমেন্ট মেথড (<span id="pay-number-label">bKash: 01700-000000</span>)</label>
-                <div class="pay-tabs">
-                    <button type="button" class="pay-tab active" data-pay="bkash">bKash</button>
-                    <button type="button" class="pay-tab" data-pay="nagad">Nagad</button>
-                    <button type="button" class="pay-tab" data-pay="rocket">Rocket</button>
-                </div>
-
-                <input type="text" id="sender-num" class="form-input" placeholder="যে নম্বর থেকে টাকা পাঠিয়েছেন">
-                <input type="text" id="trx-id" class="form-input" placeholder="Transaction ID (TrxID)">
-
-                <button type="button" class="confirm-order-btn" onclick="submitWhatsAppOrder()">
-                    <i class="fa-brands fa-whatsapp"></i> অর্ডার কনফার্ম করুন (<span id="modal-total">৳0</span>)
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
-</body>
-</html>
+            <!-- 3-Column Game Cards
