@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top Up Shop</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>💎</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a href="/" class="logo"><img id="logo" alt="Logo"><span id="logoText"></span></a>
+  <div class="right">
+    <a class="wallet" id="walletBtn" target="_blank" rel="noopener"><span>👛 ০ ৳</span><b>+</b></a>
+  </div>
+</header>
+
+<div class="notice" id="notice">
+  <span class="bell">🔔 নোটিশ</span>
+  <div class="marq"><span id="noticeText"></span></div>
+  <button id="noticeX" aria-label="বন্ধ">✕</button>
+</div>
+
+<main>
+  <div class="slider" id="slider"></div>
+  <div class="contact" id="contact"></div>
+  <div id="shop"></div>
+</main>
+
+<footer>
+  <div id="footLinks"></div>
+  <p id="copy"></p>
+</footer>
+
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="সাপোর্ট">🎧</a>
+
+<nav class="bottom">
+  <a href="/" class="on"><i>🏠</i>হোম</a>
+  <a id="nOrders" target="_blank" rel="noopener"><i>📦</i>আমার অর্ডার</a>
+  <a id="nAdd" class="add" target="_blank" rel="noopener"><i>＋</i><span>অ্যাড মানি</span></a>
+  <a id="nWallet" target="_blank" rel="noopener"><i>👛</i>ওয়ালেট</a>
+  <a id="nProfile" target="_blank" rel="noopener"><i>👤</i>প্রোফাইল</a>
+</nav>
+
+<div id="modal" class="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="close" id="mClose" aria-label="বন্ধ করুন">✕</button>
+    <h2 id="mTitle"></h2>
+    <div id="mPacks" class="packs"></div>
+    <label>Player UID / লিংক
+      <input id="mUid" placeholder="যেমন 123456789" inputmode="text">
+    </label>
+    <p id="mTotal" class="total"></p>
+    <div class="actions">
+      <a id="mWa" class="btn wa" target="_blank" rel="noopener">হোয়াটসঅ্যাপে অর্ডার</a>
+      <a id="mTg" class="btn tg" target="_blank" rel="noopener">টেলিগ্রামে অর্ডার</a>
+    </div>
+  </div>
+</div>
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
