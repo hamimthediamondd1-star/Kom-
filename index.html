@@ -1,326 +1,65 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- [EDIT HERE]: আপনার ওয়েবসাইটের নাম দিন -->
-    <title>KOM TOP UP - Trusted Shop In Bangladesh</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top Up Shop</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header class="top">
+  <a href="/" class="logo"><img id="logo" alt="Logo"><span id="logoText"></span></a>
+  <div class="right">
+    <a class="wallet" id="walletBtn" target="_blank" rel="noopener"><span>👛 ০ ৳</span><b>+</b></a>
+  </div>
+</header>
 
-    <div class="app-container" id="main-app-shell">
-        
-        <!-- Top Header (সব মেইন পেজে দেখাবে) -->
-        <header class="top-header" id="app-header">
-            <a href="#" class="brand-logo" onclick="switchView('home')">
-                <div class="logo-badge">
-                    <i class="fa-solid fa-fire-flame-curved"></i>
-                </div>
-                <div class="logo-text">
-                    <!-- [EDIT HERE]: আপনার ব্র্যান্ডের নাম দিন -->
-                    <span class="brand-main">KOM <span class="brand-sub">TOP UP</span></span>
-                    <span class="brand-tagline">Trusted Shop In Bangladesh</span>
-                </div>
-            </a>
+<div class="notice" id="notice">
+  <span class="bell">🔔 নোটিশ</span>
+  <div class="marq"><span id="noticeText"></span></div>
+  <button id="noticeX" aria-label="বন্ধ">✕</button>
+</div>
 
-            <div class="header-actions">
-                <div class="wallet-pill" onclick="switchView('wallet')">
-                    <i class="fa-solid fa-wallet"></i>
-                    <span id="header-balance">0 ৳</span>
-                    <button type="button" class="add-money-mini">+</button>
-                </div>
-                <div class="profile-avatar" onclick="switchView('profile')" title="Profile">S</div>
-            </div>
-        </header>
+<main>
+  <div class="slider" id="slider"></div>
+  <div class="contact" id="contact"></div>
+  <div id="shop"></div>
+</main>
 
-        <!-- ==================== VIEW 1: HOME ==================== -->
-        <main id="view-home" class="page-view active">
-            <!-- Notice Bar -->
-            <div class="notice-bar" id="notice-bar">
-                <span class="notice-badge"><i class="fa-regular fa-bell"></i> নোটিশ</span>
-                <div class="marquee-wrap">
-                    <!-- [EDIT HERE]: আপনার নোটিশ টেক্সট দিন -->
-                    <marquee behavior="scroll" direction="left" scrollamount="5">
-                        KOM Top Up ২৪ ঘন্টাই চালু থাকে....!!! যেকোনো সমস্যায় সরাসরি WhatsApp বা Telegram-এ মেসেজ দিন।
-                    </marquee>
-                </div>
-                <button type="button" class="close-notice" onclick="document.getElementById('notice-bar').style.display='none'">&times;</button>
-            </div>
+<footer>
+  <div id="footLinks"></div>
+  <p id="copy"></p>
+</footer>
 
-            <!-- Promo Banner -->
-            <section class="banner-section">
-                <div class="promo-banner" onclick="switchView('wallet')">
-                    <div class="banner-content">
-                        <div class="banner-diamonds">💎 💎</div>
-                        <h2>কিভাবে <span>ডায়মন্ড</span><br>টপআপ করবেন?</h2>
-                        <span class="banner-cta"><i class="fa-solid fa-location-dot"></i> এখানে ক্লিক করুন</span>
-                    </div>
-                </div>
-            </section>
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="সাপোর্ট">🎧</a>
 
-            <!-- 3 Support Buttons -->
-            <section class="support-grid">
-                <!-- [EDIT HERE]: আপনার WhatsApp, Telegram ও Messenger লিংক বসান -->
-                <a href="https://wa.me/8801700000000" target="_blank" class="support-btn whatsapp">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    <div><small>চ্যাট</small><strong>হোয়াটসঅ্যাপ</strong></div>
-                </a>
-                <a href="https://t.me/yourusername" target="_blank" class="support-btn telegram">
-                    <i class="fa-brands fa-telegram"></i>
-                    <div><small>সাপোর্ট</small><strong>টেলিগ্রাম</strong></div>
-                </a>
-                <a href="https://m.me/yourusername" target="_blank" class="support-btn messenger">
-                    <i class="fa-brands fa-facebook-messenger"></i>
-                    <div><small>চ্যাট</small><strong>মেসেঞ্জার</strong></div>
-                </a>
-            </section>
+<nav class="bottom">
+  <a href="/" class="on"><i>🏠</i>হোম</a>
+  <a id="nOrders" target="_blank" rel="noopener"><i>📦</i>আমার অর্ডার</a>
+  <a id="nAdd" class="add" target="_blank" rel="noopener"><i>＋</i><span>অ্যাড মানি</span></a>
+  <a id="nWallet" target="_blank" rel="noopener"><i>👛</i>ওয়ালেট</a>
+  <a id="nProfile" target="_blank" rel="noopener"><i>👤</i>প্রোফাইল</a>
+</nav>
 
-            <h2 class="section-heading">FF UID TopUp</h2>
-
-            <!-- 3-Column Game Cards Grid -->
-            <section class="cards-grid" id="category-grid"></section>
-
-            <!-- Dark Blue Contact & Support Footer (Screenshot 1 এর মতো) -->
-            <footer class="dark-support-footer">
-                <h3>যোগাযোগ ও সাপোর্ট</h3>
-                <p>একটি চ্যানেল বেছে নিন — আমরা যত দ্রুত সম্ভব উত্তর দেব</p>
-                <div class="footer-social-grid">
-                    <a href="https://wa.me/8801700000000" target="_blank" class="f-btn f-wa"><i class="fa-brands fa-whatsapp"></i> হোয়াটসঅ্যাপ</a>
-                    <a href="https://m.me/yourusername" target="_blank" class="f-btn f-ms"><i class="fa-solid fa-bolt"></i> মেসেঞ্জার</a>
-                    <a href="https://t.me/yourusername" target="_blank" class="f-btn f-tg"><i class="fa-regular fa-paper-plane"></i> টেলিগ্রাম</a>
-                    <a href="https://t.me/yourchannel" target="_blank" class="f-btn f-tgc"><i class="fa-solid fa-bullhorn"></i> টেলিগ্রাম চ্যানেল</a>
-                </div>
-                <div class="stay-connected-box">
-                    <h4>STAY CONNECTED</h4>
-                    <div class="orange-line"></div>
-                    <p>কোন সমস্যায় পড়লে হোয়াটসঅ্যাপ এ যোগাযোগ করবেন। তাহলে দ্রুত সমাধান পেয়ে যাবেন।</p>
-                </div>
-            </footer>
-        </main>
-
-        <!-- ==================== VIEW 2: TOP-UP ORDER PAGE ==================== -->
-        <main id="view-order" class="page-view">
-            <div class="subpage-container">
-                <button type="button" class="back-btn" onclick="switchView('home')"><i class="fa-solid fa-arrow-left"></i> ফিরে যান</button>
-                <h2 class="subpage-title" id="order-category-title">UID Top Up</h2>
-
-                <div class="white-card">
-                    <label class="field-label">১. Player UID দিন</label>
-                    <input type="number" id="order-player-uid" class="clean-input" placeholder="আপনার Free Fire UID লিখুন">
-                </div>
-
-                <div class="white-card">
-                    <label class="field-label">২. প্যাকেজ সিলেক্ট করুন</label>
-                    <div class="pkg-grid" id="order-package-list"></div>
-                </div>
-
-                <div class="white-card">
-                    <label class="field-label">৩. পেমেন্ট অপশন বেছে নিন</label>
-                    <div class="pay-choice-grid">
-                        <div class="pay-choice active" id="choice-gateway" onclick="selectOrderPayType('gateway')">
-                            <i class="fa-solid fa-building-columns"></i>
-                            <div>
-                                <strong>ইনস্ট্যান্ট পেমেন্ট</strong>
-                                <small>bKash / Nagad / Rocket</small>
-                            </div>
-                        </div>
-                        <div class="pay-choice" id="choice-wallet" onclick="selectOrderPayType('wallet')">
-                            <i class="fa-solid fa-wallet"></i>
-                            <div>
-                                <strong>ওয়ালেট পেমেন্ট</strong>
-                                <small>ব্যালেন্স: <span id="order-wallet-bal">0 ৳</span></small>
-                            </div>
-                        </div>
-                    </div>
-                    <button type="button" class="navy-primary-btn" onclick="proceedOrderPayment()">
-                        অর্ডার সম্পন্ন করুন (<span id="order-total-btn">৳0</span>)
-                    </button>
-                </div>
-            </div>
-        </main>
-
-        <!-- ==================== VIEW 3: ADD MONEY / WALLET (Screenshot 2) ==================== -->
-        <main id="view-wallet" class="page-view">
-            <div class="subpage-container">
-                <div class="white-card">
-                    <div class="card-top-row">
-                        <div class="icon-square"><i class="fa-solid fa-wallet"></i></div>
-                        <div>
-                            <h3>ওয়ালেটে টাকা যোগ করুন</h3>
-                            <p class="muted-text">সুরক্ষিত পেমেন্টের মাধ্যমে আপনার ওয়ালেট রিচার্জ করুন</p>
-                        </div>
-                    </div>
-
-                    <label class="field-label" style="margin-top:16px;">কত টাকা যোগ করবেন?</label>
-                    <p class="limit-text">সর্বনিম্ন tk10.00 — সর্বোচ্চ tk50000.00</p>
-                    <input type="number" id="add-money-amount" class="amount-big-input" value="100" min="10" max="50000">
-
-                    <button type="button" class="navy-primary-btn" onclick="startAddMoneyGateway()">ঠিক আছে, এগিয়ে যান</button>
-                </div>
-
-                <p class="logged-in-mail">লগইন: <span id="user-email-display">salman@gmail.com</span></p>
-
-                <!-- Video Tutorial Card -->
-                <div class="white-card">
-                    <div class="card-top-row" style="margin-bottom:12px;">
-                        <div class="icon-square"><i class="fa-regular fa-circle-play"></i></div>
-                        <div>
-                            <h3>কিভাবে টাকা যোগ করবেন</h3>
-                            <p class="muted-text">ভিডিওটি দেখে সহজে টাকা যোগ করুন</p>
-                        </div>
-                    </div>
-                    <div class="video-thumb-box" onclick="alert('১. টাকার পরিমাণ লিখে এগিয়ে যান চাপুন।\n২. বিকাশ/নগদ/রকেট সিলেক্ট করে নম্বরে Send Money করুন।\n৩. Transaction ID দিয়ে ভেরিফাই চাপুন!')">
-                        <div class="video-overlay-text">
-                            <span class="yt-play-circle"><i class="fa-solid fa-play"></i></span>
-                            <h4>কিভাবে একদম সহজে<br>ডায়মন্ড টপ আপ করবেন!</h4>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </main>
-
-        <!-- ==================== VIEW 4: MY ORDERS ==================== -->
-        <main id="view-orders" class="page-view">
-            <div class="subpage-container">
-                <h2 class="subpage-title">আমার অর্ডার সমূহ</h2>
-                <div id="orders-history-list"></div>
-            </div>
-        </main>
-
-        <!-- ==================== VIEW 5: PROFILE (Screenshot 1) ==================== -->
-        <main id="view-profile" class="page-view">
-            <div class="subpage-container">
-                <div class="white-card">
-                    <label class="field-label">আপনার নাম</label>
-                    <input type="text" id="profile-name-input" class="clean-input" value="Salman">
-                    <div class="role-save-row">
-                        <span class="role-text">রোল: <strong>ইউজার</strong></span>
-                        <button type="button" class="navy-save-btn" onclick="saveProfileName()">পরিবর্তন সংরক্ষণ করুন</button>
-                    </div>
-                </div>
-
-                <h3 class="section-sub-title">লিংকড অ্যাকাউন্ট</h3>
-                <div class="white-card">
-                    <h4>Telegram Account</h4>
-                    <p class="muted-text" style="margin:6px 0 14px;">Link your Telegram account to use the same wallet from our Telegram bot.</p>
-                    <a href="https://t.me/yourusername" target="_blank" class="outline-btn">Connect Telegram</a>
-                </div>
-
-                <p class="join-date-text">যোগদান 14 July, 2026 at 01:32 AM</p>
-            </div>
-        </main>
-
-        <!-- Floating Support Icon -->
-        <a href="https://wa.me/8801700000000" target="_blank" class="floating-support" title="Live Support">
-            <i class="fa-solid fa-headphones"></i>
-        </a>
-
-        <!-- Bottom App Navigation Bar -->
-        <nav class="bottom-nav" id="bottom-nav">
-            <button type="button" class="nav-item active" data-nav="home" onclick="switchView('home')">
-                <i class="fa-solid fa-house"></i>
-                <span>হোম</span>
-            </button>
-            <button type="button" class="nav-item" data-nav="orders" onclick="switchView('orders')">
-                <i class="fa-solid fa-bag-shopping"></i>
-                <span>আমার অর্ডার</span>
-            </button>
-            <div class="nav-center-wrap">
-                <button type="button" class="nav-center-btn" onclick="switchView('wallet')">
-                    <i class="fa-solid fa-plus"></i>
-                </button>
-                <span>অ্যাড মানি</span>
-            </div>
-            <button type="button" class="nav-item" data-nav="wallet" onclick="switchView('wallet')">
-                <i class="fa-solid fa-wallet"></i>
-                <span>ওয়ালেট</span>
-            </button>
-            <button type="button" class="nav-item" data-nav="profile" onclick="switchView('profile')">
-                <div class="nav-avatar">S</div>
-                <span>প্রোফাইল</span>
-            </button>
-        </nav>
+<div id="modal" class="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="close" id="mClose" aria-label="বন্ধ করুন">✕</button>
+    <h2 id="mTitle"></h2>
+    <div id="mPacks" class="packs"></div>
+    <label>Player UID / লিংক
+      <input id="mUid" placeholder="যেমন 123456789" inputmode="text">
+    </label>
+    <p id="mTotal" class="total"></p>
+    <div class="actions">
+      <a id="mWa" class="btn wa" target="_blank" rel="noopener">হোয়াটসঅ্যাপে অর্ডার</a>
+      <a id="mTg" class="btn tg" target="_blank" rel="noopener">টেলিগ্রামে অর্ডার</a>
     </div>
-
-    <!-- ==================== PAYMENT GATEWAY OVERLAY (Screenshots 3, 4, 5) ==================== -->
-    <div id="gateway-screen" class="gateway-overlay hidden">
-        <div class="gateway-container">
-            <!-- Top Bar inside Gateway -->
-            <div class="gw-topbar">
-                <button type="button" class="gw-icon-btn" id="gw-back-btn" onclick="gatewayBack()"><i class="fa-solid fa-house"></i></button>
-                <button type="button" class="gw-close-btn" onclick="closeGateway()">&times;</button>
-            </div>
-
-            <!-- STEP 1: SELECT METHOD (Screenshot 3) -->
-            <div id="gw-step-select">
-                <div class="gw-brand-header">
-                    <div class="gw-logo-circle"><i class="fa-solid fa-fire-flame-curved"></i></div>
-                    <!-- [EDIT HERE]: আপনার পেমেন্ট গেটওয়ের নাম দিন -->
-                    <h2>KOM TOP UP</h2>
-                </div>
-
-                <div class="gw-blue-banner">পেমেন্ট মেথড</div>
-
-                <div class="gw-methods-grid">
-                    <div class="gw-method-card" onclick="selectGatewayMethod('nagad')">
-                        <span class="gw-m-title nagad-txt">নগদ</span>
-                        <small>ডাক বিভাগের ডিজিটাল লেনদেন</small>
-                    </div>
-                    <div class="gw-method-card" onclick="selectGatewayMethod('rocket')">
-                        <span class="gw-m-title rocket-txt">ROCKET রকেট</span>
-                        <small>ডাচ-বাংলা ব্যাংক মোবাইল ব্যাংকিং</small>
-                    </div>
-                    <div class="gw-method-card" onclick="selectGatewayMethod('bkash')">
-                        <span class="gw-m-title bkash-txt">bKash বিকাশ</span>
-                        <small>মোবাইল ব্যাংকিং</small>
-                    </div>
-                </div>
-
-                <div class="gw-bottom-pay-bar">
-                    পে করুন <span id="gw-pay-amount-1">100.00</span>
-                </div>
-            </div>
-
-            <!-- STEP 2: TRX ID & INSTRUCTIONS (Screenshots 4 & 5) -->
-            <div id="gw-step-checkout" class="hidden">
-                <div class="gw-selected-logo-box">
-                    <span id="gw-selected-brand-logo" class="gw-m-title nagad-txt">নগদ</span>
-                </div>
-
-                <div class="gw-merchant-row">
-                    <div class="gw-mini-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
-                    <strong>KOM TOP UP</strong>
-                </div>
-
-                <div class="gw-amount-pill">৳ <span id="gw-pay-amount-2">100</span></div>
-
-                <!-- Dynamic Colored Box (Red for Nagad, Pink for bKash, Purple for Rocket) -->
-                <div class="gw-instruction-box" id="gw-colored-box">
-                    <h3>ট্রানজেকশন আইডি দিন</h3>
-                    <input type="text" id="gw-trx-input" class="gw-trx-input" placeholder="ট্রানজেকশন আইডি দিন">
-
-                    <ul class="gw-steps-list">
-                        <li><span id="gw-ussd">*167#</span> ডায়াল করে আপনার <span class="gw-m-upper">NAGAD</span> মোবাইল মেনুতে যান অথবা <span class="gw-m-upper">NAGAD</span> অ্যাপে যান।</li>
-                        <li><strong>Send Money</strong> -এ ক্লিক করুন।</li>
-                        <li>
-                            এই নম্বরে টাকা পাঠান। <strong id="gw-merchant-num">01700000000</strong>
-                            <button type="button" class="gw-copy-btn" onclick="copyGatewayNumber()"><i class="fa-regular fa-copy"></i> কপি</button>
-                        </li>
-                        <li>টাকার পরিমাণঃ <strong id="gw-pay-amount-3">100</strong></li>
-                        <li>নিশ্চিত করে এখন আপনার <span class="gw-m-upper">NAGAD</span> মোবাইল মেনু PIN লিখুন।</li>
-                        <li>টাকা পাঠান এবং ট্রানজ্যাকশন আইডি কপি করুন।</li>
-                        <li>ট্রানজ্যাকশন আইডি লিখে ভেরিফাই চাপুন।</li>
-                    </ul>
-                </div>
-
-                <button type="button" class="gw-verify-btn" id="gw-verify-btn" onclick="verifyGatewayPayment()">ভেরিফাই</button>
-            </div>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
+  </div>
+</div>
+<script src="products.js"></script>
+<script src="app.js"></script>
 </body>
-                        </html>
+</html>

@@ -1,18 +1,21 @@
-# KBD TopUp
+# টপ আপ শপ (Static Site)
 
-Cloned from: https://kbdtopup.com/
-Pages crawled: 1
-Cloned at: 2026-12-15T15:35:24.078Z
+## এডিট করবেন যেখানে
+`products.js` — শপের নাম, WhatsApp/Telegram, ক্যাটাগরি, প্যাকেজ ও দাম।
 
-## Project Structure
-- HTML Pages (1): index.html
-- `css/` — Extracted stylesheets (3 files)
-- `js/` — Extracted scripts (20 files)
-- `assets/` — Bundled fonts, images & icons (14 files)
+## GitHub এ আপলোড
+git init
+git add .
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/YOUR_USER/YOUR_REPO.git
+git push -u origin main
 
-## How to Run Locally
-1. Extract this ZIP archive.
-2. Open `index.html` directly in a browser or serve the directory locally:
-   ```bash
-   npx serve .
-   ```
+## Render এ হোস্টিং
+1. render.com → New → Static Site → GitHub repo সিলেক্ট করুন
+2. Build Command: খালি রাখুন | Publish Directory: .
+3. Create Static Site চাপুন
+
+## ডোমেইন
+Render → Settings → Custom Domains → Add → আপনার ডোমেইন দিন।
+ডোমেইন প্রোভাইডারে Render-এর দেওয়া CNAME/A রেকর্ড বসান (www এর জন্য CNAME, root এর জন্য A)।
